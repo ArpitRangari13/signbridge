@@ -1,7 +1,7 @@
 <div align="center">
 
 <img src="https://img.shields.io/badge/version-0.1.0-brightgreen?style=for-the-badge" />
-<img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" />
+<img src="https://img.shields.io/badge/license--blue?style=for-the-badge" />
 <img src="https://img.shields.io/badge/platform-Chrome%20Extension-orange?style=for-the-badge&logo=googlechrome" />
 <img src="https://img.shields.io/badge/python-3.10%2B-yellow?style=for-the-badge&logo=python" />
 <img src="https://img.shields.io/badge/status-MVP-red?style=for-the-badge" />
