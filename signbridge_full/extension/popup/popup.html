@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>SignBridge</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{width:320px;font-family:system-ui,-apple-system,sans-serif;background:#0d0d0d;color:#e8e8e8;padding-bottom:14px;}
+
+    .header{background:linear-gradient(135deg,#13131f,#0e1a2e);padding:18px 18px 14px;border-bottom:1px solid rgba(255,255,255,0.07);}
+    .header-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+    .logo{font-size:26px;}
+    h1{font-size:15px;font-weight:700;color:#fff;}
+    h1 span{font-weight:400;color:rgba(255,255,255,0.4);font-size:12px;display:block;margin-top:2px;}
+
+    .status-row{display:flex;align-items:center;gap:8px;}
+    .dot{width:8px;height:8px;border-radius:50%;background:#444;flex-shrink:0;transition:background 0.3s;}
+    .dot.on{background:#4ade80;box-shadow:0 0 6px #4ade8088;}
+    .dot.demo{background:#f59e0b;}
+    #statusLabel{font-size:12px;color:rgba(255,255,255,0.45);}
+
+    .section{padding:14px 18px 0;}
+    .sec-title{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:10px;}
+
+    .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .btn{padding:9px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);font-size:13px;font-weight:500;cursor:pointer;text-align:center;transition:all 0.15s;font-family:inherit;background:transparent;color:#aaa;}
+    .btn:hover{background:rgba(255,255,255,0.07);color:#fff;}
+    .btn-primary{background:#4ade80;color:#0a0a0a;border-color:#4ade80;}
+    .btn-primary:hover{background:#22c55e;}
+    .btn-danger{background:rgba(239,68,68,0.12);color:#f87171;border-color:rgba(239,68,68,0.22);}
+    .btn-danger:hover{background:rgba(239,68,68,0.2);}
+
+    .divider{height:1px;background:rgba(255,255,255,0.06);margin:14px 0 0;}
+
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+    .toggle-row:last-child{border-bottom:none;}
+    .tl{font-size:13px;color:#d0d0d0;}
+    .td{font-size:11px;color:rgba(255,255,255,0.3);margin-top:2px;}
+    .toggle{position:relative;width:36px;height:20px;flex-shrink:0;}
+    .toggle input{opacity:0;width:0;height:0;}
+    .track{position:absolute;inset:0;background:#333;border-radius:10px;cursor:pointer;transition:background 0.2s;}
+    .toggle input:checked+.track{background:#4ade80;}
+    .thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform 0.2s;pointer-events:none;}
+    .toggle input:checked~.thumb{transform:translateX(16px);}
+
+    .slider-wrap{padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+    .slider-hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;}
+    .slider-val{font-size:13px;font-weight:600;color:#4ade80;font-variant-numeric:tabular-nums;}
+    input[type=range]{width:100%;height:3px;-webkit-appearance:none;background:rgba(255,255,255,0.1);border-radius:2px;outline:none;}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:#4ade80;border-radius:50%;cursor:pointer;}
+
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+    .stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:9px 12px;}
+    .slabel{font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.05em;text-transform:uppercase;}
+    .sval{font-size:20px;font-weight:700;color:#fff;margin-top:2px;font-variant-numeric:tabular-nums;}
+
+    .log{margin-top:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:9px 12px;font-size:11px;color:rgba(255,255,255,0.3);min-height:34px;font-family:monospace;line-height:1.5;word-break:break-all;}
+
+    .demo-banner{background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:8px 12px;font-size:11px;color:#f59e0b;margin-top:10px;display:none;}
+    .demo-banner.show{display:block;}
+
+    .footer{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 0;}
+    .ver{font-size:10px;color:rgba(255,255,255,0.2);}
+    .gh{font-size:11px;color:#4ade80;text-decoration:none;opacity:0.8;}
+    .gh:hover{opacity:1;}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">🤟</div>
+      <div>
+        <h1>SignBridge <span>Indian Sign Language → Subtitle & Voice</span></h1>
+      </div>
+    </div>
+    <div class="status-row">
+      <div class="dot" id="dot"></div>
+      <span id="statusLabel">Inactive — open a meeting and click Start</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">Controls</div>
+    <div class="btn-grid" style="margin-bottom:8px;">
+      <button class="btn btn-primary" id="btnStart">▶ Start ISL</button>
+      <button class="btn" id="btnStop">⏹ Stop</button>
+    </div>
+    <div class="btn-grid">
+      <button class="btn" id="btnClear">🗑 Clear text</button>
+      <button class="btn btn-danger" id="btnReset">↺ Reset stats</button>
+    </div>
+    <div class="demo-banner" id="demoBanner">
+      ⚠ Running in DEMO MODE — models not loaded yet.
+      Train models and copy .onnx files to extension/models/ to enable real ISL recognition.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="sec-title">Settings</div>
+
+    <div class="slider-wrap">
+      <div class="slider-hdr">
+        <span class="tl" style="font-size:13px;">Confidence threshold</span>
+        <span class="slider-val" id="confVal">75%</span>
+      </div>
+      <input type="range" id="confSlider" min="50" max="99" value="75" step="1"/>
+    </div>
+
+    <div class="toggle-row">
+      <div><div class="tl">Text-to-speech</div><div class="td">Read subtitles aloud in meeting</div></div>
+      <label class="toggle"><input type="checkbox" id="ttsToggle" checked/><span class="track"></span><span class="thumb"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div><div class="tl">Camera preview</div><div class="td">Show small webcam overlay</div></div>
+      <label class="toggle"><input type="checkbox" id="camToggle" checked/><span class="track"></span><span class="thumb"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div><div class="tl">Dynamic signs (words)</div><div class="td">Enable Bi-LSTM sequence model</div></div>
+      <label class="toggle"><input type="checkbox" id="dynToggle" checked/><span class="track"></span><span class="thumb"></span></label>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="sec-title">Session stats</div>
+    <div class="stats">
+      <div class="stat"><div class="slabel">Words detected</div><div class="sval" id="statWords">0</div></div>
+      <div class="stat"><div class="slabel">Avg confidence</div><div class="sval" id="statConf">—</div></div>
+    </div>
+    <div class="log" id="logBox">Ready. Open Google Meet or Zoom, then click Start ISL.</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="footer">
+    <span class="ver">v0.1.0 · open source</span>
+    <a class="gh" href="https://github.com/you/signbridge" target="_blank">GitHub ↗</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

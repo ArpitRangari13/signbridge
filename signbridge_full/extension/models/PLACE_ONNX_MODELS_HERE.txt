@@ -1,0 +1,17 @@
+PLACE YOUR TRAINED ONNX MODELS HERE
+=====================================
+
+After training, copy these two files into this folder:
+
+  models/isl_static.onnx    → copy from:  models/isl_static.onnx
+  models/isl_dynamic.onnx   → copy from:  models/isl_dynamic.onnx
+
+Commands:
+  cp models/isl_static.onnx  extension/models/
+  cp models/isl_dynamic.onnx extension/models/
+
+Then reload the extension in Chrome:
+  chrome://extensions → click the refresh icon on SignBridge
+
+Until the .onnx files are present, the extension runs in DEMO MODE
+(random predictions) so you can still test the subtitle overlay and TTS.

@@ -1,0 +1,13 @@
+# SignBridge Python Requirements
+# Install: pip install -r requirements.txt
+
+tensorflow>=2.15.0
+tf2onnx>=1.16.0
+onnx>=1.15.0
+onnxruntime>=1.17.0
+mediapipe>=0.10.9
+opencv-python>=4.9.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+tensorboard>=2.15.0
